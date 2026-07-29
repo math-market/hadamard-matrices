@@ -56,6 +56,9 @@ for all `s ≥ 1`. Why it's the right target:
   weeks-to-months, not decades. And base sequences are the frontier route to `H(668)` itself.
 - **Tiny object, trivial check.** Verify with [`check_base_sequences.py`](check_base_sequences.py):
   four sequences → four nonperiodic autocorrelations must sum to zero at every shift. Deterministic.
+- **Starter attack provided.** [`base-sequences/`](base-sequences/) ships a runnable reference attack
+  (PSD filter + simulated annealing, self-verifying) and a map to the frontier methods (PSD-filtered
+  meet-in-the-middle, SAT+CAS, compositional constructions).
 
 **Stretch (higher prestige): skew-Hadamard order 356** (`v = 89`) — the smallest open skew-Hadamard
 order (confirmed open Aug 2025, arXiv **2411.18897**); believed to exist; harder (89 is prime). Check
