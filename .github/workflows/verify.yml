@@ -1,0 +1,58 @@
+name: Verify submissions
+
+# CI-as-verifier: run the canonical checker on every submitted matrix.
+# The check (H @ H^T = n*I) is a total, deterministic, exact function of the submitted DATA,
+# so it is safe on untrusted PRs (JSON is data, never executed) and could gate acceptance
+# with NO human review — the ideal auto-verified bounty.
+
+on:
+  pull_request:
+    paths:
+      - 'submissions/**'
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Path to a matrix JSON to verify'
+        required: false
+        default: 'examples/example_order20.json'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Run the checker
+        run: |
+          set +e
+          # open orders where a NEW Hadamard matrix would be a genuine result
+          OPEN="668 716 892"
+          echo "## Hadamard — verification" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            files="${{ inputs.file }}"
+          else
+            files=$(ls submissions/*.json 2>/dev/null)
+          fi
+          [ -z "$files" ] && { echo "No submission JSON found." >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          fail=0
+          for f in $files; do
+            out=$(python3 check.py "$f"); code=$?
+            echo "- \`$f\` → $out" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$code" -ne 0 ]; then
+              fail=1
+            else
+              n=$(python3 -c "import json;print(json.load(open('$f'))['n'])")
+              for o in $OPEN; do
+                if [ "$n" = "$o" ]; then
+                  echo "  - 🏆 **order $o was OPEN — this is a new Hadamard matrix!**" >> "$GITHUB_STEP_SUMMARY"
+                fi
+              done
+            fi
+          done
+          exit $fail
