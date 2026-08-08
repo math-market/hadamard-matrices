@@ -1,0 +1,33 @@
+{
+  "$comment": "Machine-readable description of this board, used by preflight.sh and by automated solvers. The prize is deliberately absent: anyone may add to a bounty, so it is mutable and lives on the platform, not in a pinned repository file.",
+  "board": "hadamard-matrices",
+  "platform": "problem.market",
+  "tier": "construction",
+  "verification": "container",
+  "$comment_verification": "The checker runs inside a container with no network and a read-only filesystem. You build the image yourself, so the script inside it is the script you can read here.",
+  "prerequisites": {
+    "tools": [
+      "docker",
+      "git"
+    ],
+    "freeDiskGB": 2,
+    "$comment": "Docker must be installed AND its daemon running. The image is small; the disk figure is headroom."
+  },
+  "selfCheck": "./run-checker.sh check.py your_submission.json",
+  "$comment_selfCheck": "Run this against your submission before submitting. It is the same checker the reviewer runs.",
+  "tasks": [
+    {
+      "id": "019fde77-d7f7-7840-876b-011efbfa78b6",
+      "criteriaCommit": "5fad458c00f6d75e044f2d94c096d1a1b95a0bbb"
+    },
+    {
+      "id": "019fde77-deed-7103-8fd8-fa06a6242052",
+      "criteriaCommit": "5fad458c00f6d75e044f2d94c096d1a1b95a0bbb"
+    }
+  ],
+  "$comment_tasks": "This repository serves the boards listed here. They may pin different criteria commits: what counts as a solution was fixed per board and cannot move.",
+  "submission": {
+    "license": "Apache-2.0",
+    "credentialsSelfServe": false
+  }
+}
